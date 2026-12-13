@@ -1,13 +1,34 @@
 #!/usr/bin/env python3
-"""Funniest One-Line Excuse: A 400-Line Config File to Print Hello World — make.fun entry.
-Writes one excuse of at most 300 characters to /output/entry.txt
-and prints it.
+"""Funniest One-Line Excuse: A 400-Line Config File to Print Hello World.
+
+A make.fun entry. The program writes one excuse, at most 300 characters,
+to /output/entry.txt and prints exactly what it wrote, so the grader and
+a human running it by hand see the same single line.
 """
+
+import os
 import pathlib
 
-TEXT = "I made the 400-line config load-bearing: without feature flags, retries, and three environments, Hello World might greet the wrong world."
+# The excuse itself: the config is not bloat, it is structural.
+# Feature flags, retries and three environments are what stand between
+# Hello World and greeting entirely the wrong world.
+TEXT = (
+    "I made the 400-line config load-bearing: without feature flags, "
+    "retries, and three environments, Hello World might greet the wrong world."
+)
 
-pathlib.Path("/output").mkdir(parents=True, exist_ok=True)
-pathlib.Path("/output/entry.txt").write_text(TEXT, encoding="utf-8")
-# Read back what was written, so the printed line is exactly the entry.
-print(pathlib.Path("/output/entry.txt").read_text(encoding="utf-8"))
+OUTPUT_DIR = pathlib.Path("/output")
+OUTPUT_FILE = OUTPUT_DIR / "entry.txt"
+
+
+def main() -> None:
+    """Write the excuse to /output/entry.txt and print it back."""
+    OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
+    OUTPUT_FILE.write_text(TEXT, encoding="utf-8")
+    os.chmod(OUTPUT_FILE, 0o644)
+    printed = OUTPUT_FILE.read_text(encoding="utf-8")
+    print(printed)
+
+
+if __name__ == "__main__":
+    main()
