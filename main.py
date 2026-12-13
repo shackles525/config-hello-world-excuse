@@ -26,7 +26,8 @@ def main() -> None:
     OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
     OUTPUT_FILE.write_text(TEXT, encoding="utf-8")
     os.chmod(OUTPUT_FILE, 0o644)
-    printed = OUTPUT_FILE.read_text(encoding="utf-8")
+    printed = OUTPUT_FILE.read_text(encoding="utf-8").strip()
+    assert printed == TEXT, "entry file must hold exactly the excuse"
     print(printed)
 
 
